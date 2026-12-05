@@ -1,6 +1,6 @@
 # Tasdeeq (تصدیق)
 
-WhatsApp forwards ko CrewAI agents se verify karne wala Streamlit app. App claims nikalti hai, web par evidence search karti hai, aur natija Roman Urdu, Urdu, ya English mein dikhati hai.
+A Streamlit app that uses CrewAI agents to verify WhatsApp forwards. The app extracts claims, searches the web for evidence, and displays the result in Roman Urdu, Urdu, or English.
 
 ## Requirements
 
@@ -9,7 +9,7 @@ WhatsApp forwards ko CrewAI agents se verify karne wala Streamlit app. App claim
 
 ## Setup
 
-Project folder mein virtual environment banao aur dependencies install karo:
+Create a virtual environment in the project folder and install the dependencies:
 
 ```powershell
 python -m venv .venv
@@ -17,36 +17,36 @@ python -m venv .venv
 python -m pip install -r requirements.txt
 ```
 
-`.env` file project root mein banao:
+Create a `.env` file in the project root:
 
 ```dotenv
 CREWAI_API_KEY=your_groq_api_key
 TASDEEQ_FALLBACK_MODEL=groq/openai/gpt-oss-120b
 ```
 
-`TASDEEQ_FALLBACK_MODEL` optional hai; default model `groq/openai/gpt-oss-120b` hai. Apni API key GitHub par commit ya share na karein.
+`TASDEEQ_FALLBACK_MODEL` is optional. The default model is `groq/openai/gpt-oss-120b`. Do not commit or share your API key on GitHub.
 
 ## Run
 
-Virtual environment active hone par:
+With the virtual environment active:
 
 ```powershell
 python -m streamlit run app.py
 ```
 
-Ya Windows par environment activate kiye baghair:
+Alternatively, on Windows, run it without activating the environment:
 
 ```powershell
 .\.venv\Scripts\python.exe -m streamlit run app.py
 ```
 
-Browser mein `http://localhost:8501` kholen. Server chalte waqt terminal khula rehna chahiye. `crewai run` na chalayein: yeh project CrewAI CLI scaffold nahi hai; CrewAI yahan Python library ke taur par use hoti hai.
+Open `http://localhost:8501` in your browser. Keep the terminal open while the server is running. Do not run `crewai run`; this project is not a CrewAI CLI scaffold. CrewAI is used as a Python library in this project.
 
 ## Deployment
 
-Deployment host ke environment mein `CREWAI_API_KEY` set karein. `.env` file local development ke liye hai aur GitHub par upload nahi honi chahiye.
+Set `CREWAI_API_KEY` in the deployment host's environment variables. The `.env` file is for local development and should not be uploaded to GitHub.
 
-## Project structure
+## Project Structure
 
 ```text
 app.py              # Streamlit UI
