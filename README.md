@@ -1,35 +1,55 @@
 # Tasdeeq (تصدیق)
-WhatsApp forwards ko CrewAI agents se verify karne wala Streamlit app.
+
+WhatsApp forwards ko CrewAI agents se verify karne wala Streamlit app. App claims nikalti hai, web par evidence search karti hai, aur natija Roman Urdu, Urdu, ya English mein dikhati hai.
+
+## Requirements
+
+- Python 3.10-3.13
+- Groq API key
 
 ## Setup
-```bash
-python -m venv .venv
-source .venv/bin/activate
-pip install -r requirements.txt
-```
 
-Windows PowerShell:
+Project folder mein virtual environment banao aur dependencies install karo:
+
 ```powershell
+python -m venv .venv
 .\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
 ```
 
-In the project-root `.env` file, set `AGENT_API_KEY` to your Groq API key.
-The model is read from `TASDEEQ_MODEL`, or `TASDEEQ_FALLBACK_MODEL` if the
-first is not set; the default is `groq/llama-3.3-70b-versatile`.
+`.env` file project root mein banao:
 
-```bash
-streamlit run app.py
-```
-Python 3.10 se 3.13 tak chalta hai (CrewAI ki requirement dekh lena).
-
-## Structure
-```
-tasdeeq/
-├── app.py          # Streamlit UI
-├── core/crew.py    # 4 agents + 4 tasks + search tool
-├── requirements.txt
+```dotenv
+CREWAI_API_KEY=your_groq_api_key
+TASDEEQ_FALLBACK_MODEL=groq/openai/gpt-oss-120b
 ```
 
-## Deploy (free)
-Code GitHub par daalo (.env nahi), phir Streamlit Community Cloud mein repo connect karo
-aur `GROQ_API_KEY` ko "Secrets" mein rakho.
+`TASDEEQ_FALLBACK_MODEL` optional hai; default model `groq/openai/gpt-oss-120b` hai. Apni API key GitHub par commit ya share na karein.
+
+## Run
+
+Virtual environment active hone par:
+
+```powershell
+python -m streamlit run app.py
+```
+
+Ya Windows par environment activate kiye baghair:
+
+```powershell
+.\.venv\Scripts\python.exe -m streamlit run app.py
+```
+
+Browser mein `http://localhost:8501` kholen. Server chalte waqt terminal khula rehna chahiye. `crewai run` na chalayein: yeh project CrewAI CLI scaffold nahi hai; CrewAI yahan Python library ke taur par use hoti hai.
+
+## Deployment
+
+Deployment host ke environment mein `CREWAI_API_KEY` set karein. `.env` file local development ke liye hai aur GitHub par upload nahi honi chahiye.
+
+## Project structure
+
+```text
+app.py              # Streamlit UI
+core/crew.py        # CrewAI agents, tasks, and web search tool
+requirements.txt    # Python dependencies
+```
